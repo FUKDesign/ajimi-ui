@@ -32,8 +32,17 @@ for n in names:
         if part.sum() > alpha.size * 0.001 and 0.02 < 1 - alpha[part].mean() and n in RESCUE:
             alpha = np.maximum(alpha, np.asarray(Image.fromarray((part * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1))).astype(np.float32) / 255 * (alpha[part].mean() < 0.85))
     if big:                                                   # a notch the mask bit out of a rim: close it where the picture has plate
-        shut = ndi.binary_fill_holes(ndi.binary_closing(np.pad(alpha > 0.5, 80), iterations=60)[80:-80, 80:-80]) & ((src.mean(axis=2) < 228) | (mx - mn > 22))
+        shut = ndi.binary_fill_holes(ndi.binary_closing(np.pad(alpha > 0.5, 80), iterations=60)[80:-80, 80:-80]) & ((src.mean(axis=2) < 228) | (mx - mn > 22) | n.startswith('bowl-'))   # the udon bowl is cream on white and round: trust the closed shape
         alpha = np.maximum(alpha, np.asarray(Image.fromarray((shut * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1))).astype(np.float32) / 255)
+    if n.startswith('bowl-'):                                 # the udon bowl is cream on white, so the mask bites its rim: it is round, so take the hull of what is not background
+        from scipy.spatial import ConvexHull
+        from PIL import ImageDraw
+        lab, k = ndi.label(ndi.binary_opening((src.mean(axis=2) < 244) | (mx - mn > 9), iterations=3))
+        ys, xs = np.where(lab == 1 + int(np.argmax(ndi.sum(np.ones_like(lab), lab, range(1, k + 1)))))
+        pts = np.c_[xs, ys][::37]
+        hull = Image.new('L', alpha.shape[::-1], 0)
+        ImageDraw.Draw(hull).polygon([tuple(map(float, q)) for q in pts[ConvexHull(pts).vertices]], fill=255)
+        alpha = np.asarray(hull.filter(ImageFilter.MinFilter(5)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255
     if n in DESHADOW:                                         # a grey cast shadow the mask kept between two objects
         grey = ndi.binary_opening((mx - mn < 11) & (src.mean(axis=2) > 185), iterations=3)
         alpha = alpha * (1 - np.asarray(Image.fromarray((grey * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.2))).astype(np.float32) / 255)
