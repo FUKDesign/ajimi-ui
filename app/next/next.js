@@ -142,7 +142,7 @@
     /* the chosen dish leaves the wheel, travels to the centre of the screen and grows there, over the outline of its prefecture */
     const stage = (l, dir) => {
       const old = $('.focus-in', focus); if (old) { old.className = 'focus-out'; old.style.setProperty('--dir', dir); setTimeout(() => old.remove(), 420); }
-      focus.insertAdjacentHTML('beforeend', `<div class="focus-in" style="--dir:${dir}"><svg class="region" viewBox="-10 -10 120 120"><path d="${regions[l.id] || ''}" pathLength="1"/><text x="50" y="2" text-anchor="middle" lang="ja">${esc(l.kanji)}</text><text class="rn" x="50" y="112" text-anchor="middle">${esc(l.name)}</text></svg><img src="${dishPic(l.id)}" alt=""></div>`);
+      focus.insertAdjacentHTML('beforeend', `<div class="focus-in" style="--dir:${dir}"><svg class="region" viewBox="-10 -10 120 120"><path d="${regions[l.id] || ''}" pathLength="1"/></svg><img src="${dishPic(l.id)}" alt=""><p class="place"><span lang="ja">${esc(l.kanji)}</span>${esc(l.name)}</p></div>`);
     };
     let lastDir = 0;
     let turn = at * step;
@@ -150,7 +150,7 @@
       const l = lessons[at]; sessionStorage.setItem('ajimi-at', l.id);
       wheel.style.setProperty('--turn', turn + 'deg');
       $$('.plate', wheel).forEach((p, i) => p.classList.toggle('cur', i === at));
-      copy.innerHTML = `<div class="swap"><div class="where"><span>${esc(l.name)}</span><span lang="ja">${esc(l.kanji)}</span></div><h1>${esc(l.dish)}</h1><div class="jp" lang="ja">${esc(l.jp)}</div><p>${esc(l.focus)}</p></div>`;
+      copy.innerHTML = `<div class="swap"><h1>${esc(l.dish)}</h1><div class="jp" lang="ja">${esc(l.jp)}</div><p>${esc(l.focus)}</p></div>`;
       count.textContent = `${at + 1} / ${n}`;
       if (focus.dataset.id !== l.id) { focus.dataset.id = l.id; stage(l, lastDir); }
       $('[data-learn]').href = `#lesson/${l.id}/ingredients`; $('[data-skip]').href = `#lesson/${l.id}/method`;
