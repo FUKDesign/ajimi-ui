@@ -55,15 +55,21 @@
   const badge = () => { const b = $('#saved-count'); b.hidden = !saved.size; b.textContent = saved.size; };
   const toggleSave = k => { saved.has(k) ? saved.delete(k) : saved.add(k); persist(); return saved.has(k); };
 
+  /* ── cooked dishes: the table remembers what you have made ── */
+  const CKEY = 'ajimi-next-cooked';
+  const cooked = new Set(JSON.parse(localStorage.getItem(CKEY) || '[]'));
+  const markCooked = id => { cooked.add(id); localStorage.setItem(CKEY, JSON.stringify([...cooked])); };
+  const nextUncooked = from => { for (let i = 0; i < lessons.length; i++) { const j = (from + i) % lessons.length; if (!cooked.has(lessons[j].id)) return j; } return from % lessons.length; };
+
   /* ── romaji: one switch, remembered, for every reading in the app ── */
   const RKEY = 'ajimi-next-romaji';
   app.dataset.romaji = localStorage.getItem(RKEY) === 'off' ? 'off' : 'on';
-  const roToggle = () => `<button class="ro-toggle" data-romaji-toggle aria-pressed="${app.dataset.romaji === 'on'}" aria-label="Show romaji">Rōmaji <i>${app.dataset.romaji}</i></button>`;
+  const roToggle = small => `<button class="ro-toggle${small ? ' small' : ''}" data-romaji-toggle aria-pressed="${app.dataset.romaji === 'on'}" aria-label="Show rōmaji">${small ? 'abc' : 'Rōmaji'}</button>`;
   document.addEventListener('click', e => {
     const b = e.target.closest('[data-romaji-toggle]'); if (!b) return;
     const on = app.dataset.romaji !== 'on';
     app.dataset.romaji = on ? 'on' : 'off'; localStorage.setItem(RKEY, app.dataset.romaji);
-    $$('[data-romaji-toggle]').forEach(t => { t.setAttribute('aria-pressed', on); $('i', t).textContent = app.dataset.romaji; });
+    $$('[data-romaji-toggle]').forEach(t => t.setAttribute('aria-pressed', on));
     say.textContent = on ? 'Romaji on' : 'Romaji off';
   });
   const COUNT_RO = {'一杯': 'ippai', '二杯': 'nihai', '三杯': 'sanbai', '一回': 'ikkai', '二回': 'nikai', '三回': 'sankai'};
@@ -73,7 +79,7 @@
   const hear = k => { try { player?.pause(); player = new Audio(`../audio/${k}.mp3`); player.play().catch(() => {}); } catch {} };
 
   /* ── mochi: taster, hint-giver, keeper of saved words ── */
-  const mochiHTML = '<button class="mochi" aria-label="Ask Mochi for a hint"><img src="img/mochi-idle.webp" alt="" data-fallback="../assets/mochi.svg"></button><div class="bubble glass" aria-hidden="true"></div>';
+  const mochiHTML = '<button class="mochi" aria-label="Ask Mochi for a hint"><img src="img/mochi-idle.webp" alt="" data-fallback="../assets/mochi.svg"></button><div class="bubble" aria-hidden="true"></div>';
   let bubbleTimer;
   function mochi(mood, jp, en, hold = 2600) {
     const m = $('.mochi'), b = $('.bubble'); if (!m) return;
@@ -94,7 +100,7 @@
   /* ── word sheet ── */
   function openWord(k, extra = '') {
     const w = W(k), hasAudio = !k.startsWith('x-');
-    sheet.innerHTML = `<div class="in glass" role="dialog" aria-modal="true" aria-label="${esc(w.english)}">
+    sheet.innerHTML = `<div class="in" role="dialog" aria-modal="true" aria-label="${esc(w.english)}">
       <div class="grab"></div>
       <div class="ja" lang="ja">${esc(w.japanese)}</div>
       <p class="read"><b class="ro">${esc(w.romaji)}</b> ${esc(w.english)}${extra ? '<br>' + esc(extra) : ''}</p>
@@ -115,7 +121,7 @@
     if (k) {
       const on = toggleSave(k.dataset.keep);
       k.setAttribute('aria-pressed', on);
-      const label = $('span', k); if (label) { label.textContent = on ? 'Saved' : 'Save word'; k.classList.toggle('go', !on); k.classList.toggle('soft', on); }
+      const label = $('span', k); if (label) { const big = k.classList.contains('btn'); label.textContent = on ? 'Saved' : big ? 'Save word' : 'Save'; if (big) { k.classList.toggle('go', !on); k.classList.toggle('soft', on); } }
       say.textContent = on ? 'Saved to your words' : 'Removed from your words';
       document.dispatchEvent(new CustomEvent('kept'));
     }
@@ -123,7 +129,8 @@
   });
 
   /* ───────────── dish table ───────────── */
-  let at = Math.max(0, lessons.findIndex(l => l.id === (sessionStorage.getItem('ajimi-at') || 'nagano')));
+  /* a first visit opens on the first dish not yet cooked */
+  let at = sessionStorage.getItem('ajimi-at') ? Math.max(0, lessons.findIndex(l => l.id === sessionStorage.getItem('ajimi-at'))) : nextUncooked(0);
   function table() {
     app.dataset.view = 'table';
     const n = lessons.length, step = 360 / n;
@@ -131,18 +138,18 @@
       <div class="wheel-zone" aria-hidden="true">
         <div class="wheel">${lessons.map((l, i) => `<div class="plate" style="--a:${-i * step}deg"><img src="${dishPic(l.id)}" alt="" loading="${Math.abs(i - at) < 3 ? 'eager' : 'lazy'}"></div>`).join('')}</div>
         <div class="focus"></div>
-        <div class="table-head"><img src="../assets/mark.svg" alt=""><span></span></div>
+        <div class="table-head"><img src="../assets/mark.svg" alt=""><div class="tally"><span></span><div class="pips">${lessons.map(l => `<i class="${cooked.has(l.id) ? 'done' : ''}"></i>`).join('')}</div></div></div>
       </div>
-      <div class="dish-card glass" role="group" aria-roledescription="carousel" aria-label="Regional dishes">
+      <div class="dish-card" role="group" aria-roledescription="carousel" aria-label="Regional dishes">
         <div class="arrows"><button class="round" data-go="-1" aria-label="Previous dish">${icon.back}</button><button class="round" data-go="1" aria-label="Next dish">${icon.next}</button></div>
         <div class="copy" aria-live="polite"></div>
-        <div class="dish-actions"><a class="btn go" data-learn>Learn recipe</a><a class="btn soft" data-skip>Skip to recipe</a></div>
+        <div class="dish-actions"><a class="btn go wide" data-learn></a><a class="quiet" data-skip>Skip to the recipe</a></div>
       </div></section>`;
-    const wheel = $('.wheel'), copy = $('.copy'), count = $('.table-head span'), focus = $('.focus');
+    const wheel = $('.wheel'), copy = $('.copy'), count = $('.tally span'), pips = $$('.pips i'), focus = $('.focus');
     /* the chosen dish leaves the wheel, travels to the centre of the screen and grows there, over the outline of its prefecture */
     const stage = (l, dir) => {
       const old = $('.focus-in', focus); if (old) { old.className = 'focus-out'; old.style.setProperty('--dir', dir); setTimeout(() => old.remove(), 420); }
-      focus.insertAdjacentHTML('beforeend', `<div class="focus-in" style="--dir:${dir}"><svg class="region" viewBox="-10 -10 120 120"><path d="${regions[l.id] || ''}" pathLength="1"/></svg><img src="${dishPic(l.id)}" alt=""><p class="place"><span lang="ja">${esc(l.kanji)}</span>${esc(l.name)}</p></div>`);
+      focus.insertAdjacentHTML('beforeend', `<div class="focus-in" style="--dir:${dir}"><svg class="region" viewBox="-10 -10 120 120"><path d="${regions[l.id] || ''}" pathLength="1"/></svg><img src="${dishPic(l.id)}" alt=""><p class="place"><span lang="ja">${esc(l.kanji)}</span>${esc(l.name)}${cooked.has(l.id) ? '<b class="hanko" lang="ja" aria-hidden="true">済</b>' : ''}</p></div>`);
     };
     let lastDir = 0;
     let turn = at * step;
@@ -150,8 +157,10 @@
       const l = lessons[at]; sessionStorage.setItem('ajimi-at', l.id);
       wheel.style.setProperty('--turn', turn + 'deg');
       $$('.plate', wheel).forEach((p, i) => p.classList.toggle('cur', i === at));
-      copy.innerHTML = `<div class="swap"><h1>${esc(l.dish)}</h1><div class="jp" lang="ja">${esc(l.jp)}</div><p>${esc(l.focus)}</p></div>`;
-      count.textContent = `${at + 1} / ${n}`;
+      copy.innerHTML = `<div class="swap"><h1>${esc(l.dish)}</h1><div class="jp"><span lang="ja">${esc(l.jp)}</span>${cooked.has(l.id) ? '<span class="tag">Cooked</span>' : ''}</div><p>${esc(l.focus)}</p></div>`;
+      count.textContent = `${cooked.size} of ${n} cooked`;
+      pips.forEach((p, i) => p.classList.toggle('cur', i === at));
+      $('[data-learn]').textContent = cooked.has(l.id) ? 'Cook again' : 'Start cooking';
       if (focus.dataset.id !== l.id) { focus.dataset.id = l.id; stage(l, lastDir); }
       $('[data-learn]').href = `#lesson/${l.id}/ingredients`; $('[data-skip]').href = `#lesson/${l.id}/method`;
     };
@@ -174,7 +183,7 @@
     view.innerHTML = `<section class="lesson" data-step="${step}">
       <header class="bar"><a class="round" href="#table" aria-label="Close ${esc(l.dish)}">${icon.close}</a>
         <div class="steps" role="img" aria-label="Step ${i + 1} of 4, ${STEPS[i][2]}">${STEPS.map((s, j) => `<i style="--p:${j < i ? 1 : j === i ? frac : 0}"></i>`).join('')}</div>
-        <div class="now"><span lang="ja">${STEPS[i][1]}</span>${STEPS[i][2]}</div>${roToggle()}</header>
+        <div class="now"><span lang="ja">${STEPS[i][1]}</span>${STEPS[i][2]}</div>${roToggle(true)}</header>
       <div class="stage">${stage}${mochiHTML}</div>
       <div class="panel">${panel}</div></section>`;
     view.onclick = view.onkeydown = null;
@@ -186,18 +195,17 @@
     const keys = [...l.ingredients, ...l.bottles.map(b => b[0])];
     shell(l, 'ingredients',
       `<div class="cards">${keys.map(k => `<article class="card" data-k="${k}"><img class="clay" src="${pic(k)}" alt="${esc(W(k).english)}"></article>`).join('')}</div>`,
-      `<div class="word"></div>
-       <div class="dots">${keys.map(() => '<i></i>').join('')}</div>
+      `<p class="count"></p><div class="word"></div>
        <div class="foot"><button class="btn go wide" data-next>Next word</button></div>`);
     const wordBox = $('.word'), open = new Set();
     const paintWord = () => { const k = keys[cur], w = W(k);
       wordBox.innerHTML = `<div class="swap"><button class="ja" lang="ja" data-hear="${k}" aria-label="Hear ${esc(w.romaji)}">${esc(w.japanese)}</button>
         <div class="ro">${esc(w.romaji)}</div>
         <div class="read">${open.has(k) ? esc(w.english) : '<button class="veil">Show meaning</button>'}</div>
-        <div class="word-tools"><button class="round" data-hear="${k}" aria-label="Hear ${esc(w.romaji)}">${icon.hear}</button><button class="round" data-keep="${k}" aria-pressed="${saved.has(k)}" aria-label="Save ${esc(w.romaji)}">${icon.keep}</button></div></div>`; };
-    const cards = $('.cards'), dots = $$('.dots i'); let cur = -1;
+        <div class="word-tools"><button class="key" data-hear="${k}">${icon.hear}Hear</button><button class="key" data-keep="${k}" aria-pressed="${saved.has(k)}">${icon.keep}<span>${saved.has(k) ? 'Saved' : 'Save'}</span></button></div></div>`; };
+    const cards = $('.cards'), count = $('.count'); let cur = -1;
     const seen = new Set();
-    const mark = () => dots.forEach((d, i) => { d.classList.toggle('on', i === cur); d.classList.toggle('kept', saved.has(keys[i])); });
+    const mark = () => { count.textContent = `${cur + 1} of ${keys.length}`; };
     const show = i => {
       if (i === cur) return; cur = i; seen.add(i); mark(); paintWord(); hear(keys[i]);
       $('[data-next]').textContent = i === keys.length - 1 ? 'Start cooking' : 'Next word';
@@ -329,21 +337,25 @@
       shell(l, 'quiz', `<img class="q-pic" src="${q.pic}" alt="">`,
         `<p class="q-count">${saved.has(q.key) ? 'You saved this one' : `${cur + 1} of ${qs.length}`}</p>
          <p class="q-line" lang="ja">${q.before}<span class="gap">＿</span>${q.after}</p>
-         <div class="opts">${q.opts.map(o => `<button class="opt" lang="ja" data-o="${esc(o)}">${esc(label(q, o).ja)}<small class="ro" lang="en">${esc(label(q, o).sub)}</small></button>`).join('')}</div>`, cur / qs.length);
+         <div class="opts">${q.opts.map(o => `<button class="opt" lang="ja" data-o="${esc(o)}">${esc(label(q, o).ja)}<small class="ro" lang="en">${esc(label(q, o).sub)}</small></button>`).join('')}</div>
+         <div class="verdict" role="status" hidden></div>`, cur / qs.length);
+      const said = o => q.raw ? `${o}, ${COUNT_RO[o] || ''}` : `${W(o).japanese}, ${W(o).romaji}: ${W(o).english}`;
+      const verdict = (ok, title, detail) => { const v = $('.verdict'); v.hidden = false; v.className = 'verdict ' + (ok ? 'ok' : 'no'); v.innerHTML = `<div><b>${title}</b><span>${esc(detail)}</span></div>${ok ? '<button class="btn go" data-continue>Continue</button>' : ''}`; if (ok) $('[data-continue]', v).focus({preventScroll: true}); };
       view.onclick = e => {
+        if (e.target.closest('[data-continue]')) { cur++; cur < qs.length ? draw() : (sessionStorage.setItem('ajimi-kept', kept.map(k => W(k).japanese).join('、')), location.hash = `#lesson/${l.id}/taste`); return; }
         if (e.target.closest('.mochi')) { const wrong = $$('.opt:not(.no)').find(b => b.dataset.o !== q.answer); if (wrong && $$('.opt:not(.no)').length > 2) wrong.classList.add('no'); mochi('idle', 'ヒント', 'Not that one.', 1600); if (!q.raw) hear(q.answer); return; }
         const b = e.target.closest('.opt'); if (!b || b.classList.contains('no')) return;
         if (b.dataset.o === q.answer) {
           b.classList.add('yes'); $$('.opt').forEach(x => x.disabled = true);
           const g = $('.gap'); g.textContent = label(q, q.answer).ja; g.classList.add('filled');
           if (!q.raw) hear(q.answer);
-          mochi('happy', 'せいかい！', 'Correct.', 1200); progress((cur + 1) / qs.length);
-          setTimeout(() => { cur++; cur < qs.length ? draw() : (sessionStorage.setItem('ajimi-kept', kept.map(k => W(k).japanese).join('、')), location.hash = `#lesson/${l.id}/taste`); }, 1300);
+          mochi('happy', 'せいかい！', '', 1200); progress((cur + 1) / qs.length);
+          verdict(true, 'Correct', said(q.answer));
         } else {
           slips++; b.classList.add('no');
           if (vocab[q.key] && !saved.has(q.key)) { saved.add(q.key); persist(); kept.push(q.key); }
-          const w = q.raw ? null : W(b.dataset.o);
-          mochi('puff', 'ちがう！', w ? `${w.japanese} is ${w.english}. Try again.` : 'Count again.', 2400);
+          mochi('puff', 'ちがう！', '', 1200);
+          verdict(false, 'Not quite', q.raw ? 'Count again.' : `${W(b.dataset.o).japanese} is ${W(b.dataset.o).english}. Try another.`);
         }
       };
     };
@@ -354,15 +366,20 @@
   function taste(l) {
     const words = [...l.ingredients, ...l.bottles.map(b => b[0]), l.phrase.parts.find(p => p.startsWith('tech-'))];
     const kept = sessionStorage.getItem('ajimi-kept') || '';
+    markCooked(l.id);
+    const ni = nextUncooked(lessons.indexOf(l) + 1);
     shell(l, 'taste',
-      `<img class="finale" src="${dishPic(l.id)}" alt="${esc(l.dish)}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div>`,
-      `<h2 lang="ja">${esc(l.jp)}</h2><p class="hint">${esc(l.dish)}, ${esc(l.name)}. Tap a word to hear it again.</p>
+      `<img class="finale" src="${dishPic(l.id)}" alt="${esc(l.dish)}"><div class="steam" aria-hidden="true"><i></i><i></i><i></i></div><b class="hanko big" lang="ja" aria-hidden="true">済</b>`,
+      `<h2 lang="ja">${esc(l.jp)}</h2><p class="hint">${esc(l.dish)}, ${esc(l.name)}. ${cooked.size} of ${lessons.length} cooked.</p>
        <div class="learned">${words.map(k => `<button class="chip ${saved.has(k) ? 'kept' : ''}" data-word="${k}" lang="ja">${esc(W(k).japanese)}<small class="ro" lang="en">${esc(W(k).romaji)}</small><small lang="en">${esc(W(k).english)}</small></button>`).join('')}</div>
        <details class="diet"><summary>Dietary notes</summary><p>${esc(l.dietary)}</p></details>
-       <div class="foot"><a class="btn soft" href="#words">My words</a><a class="btn go" href="#table">Another dish</a></div>`, 1);
+       <div class="foot"><a class="btn soft" href="#words">My words</a><a class="btn go" href="#table" data-nextdish>Next dish</a></div>`, 1);
     setTimeout(() => { hear('tasty'); mochi('happy', 'おいしい！', kept ? `Delicious. I kept ${kept} for you to try again.` : 'Delicious. Not one slip.', 5200); }, 700);
     document.addEventListener('kept', () => $$('.chip').forEach(c => c.classList.toggle('kept', saved.has(c.dataset.word))));
-    view.onclick = e => { if (e.target.closest('.mochi')) { hear('tasty'); mochi('happy', 'おいしい！', 'oishii: delicious.'); } };
+    view.onclick = e => {
+      if (e.target.closest('[data-nextdish]')) { at = ni; sessionStorage.setItem('ajimi-at', lessons[ni].id); }
+      if (e.target.closest('.mochi')) { hear('tasty'); mochi('happy', 'おいしい！', 'oishii: delicious.'); }
+    };
   }
 
   /* ───────────── words ───────────── */

@@ -1,14 +1,13 @@
-/* Ajimi next · custom direction · clay on white, celadon glaze, kerchief vermilion · Kiwi Maru + Atkinson Hyperlegible Next + BIZ UDPGothic · signature: the pot you hold to boil */
+/* Ajimi next · custom direction · clay food on dyed cloth, quiet paper chrome, kerchief vermilion · Rooney Sans (Adobe Fonts) + BIZ UDPGothic for words to learn + Kiwi Maru for dish names · signature: the hanko stamped on what you have cooked */
 /* critique: one light from the upper left; colour only where the learner acts or the food sits; the food sits on dyed cloth, never on bare white */
 @font-face{font-family:"Kiwi Maru";src:url(../fonts/kiwi-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Kiwi Maru";src:url(../fonts/kiwi-medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Atkinson Next";src:url(../fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"BIZ UDPGothic";src:url(../fonts/gothic.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"BIZ UDPGothic";src:url(../fonts/gothic-bold.woff2) format("woff2");font-weight:700;font-display:swap}
 
-/* Atkinson, Sauna and Kiwi Maru have no ō, so macron vowels would fall through to the wide Japanese face. This sends every macron vowel to one Latin system face at the same size. */
+/* Rooney Sans and Kiwi Maru have no ō, so macron vowels would fall through to the wide Japanese face. This sends every macron vowel to one Latin system face at the same size. */
 @font-face{font-family:"Macron";src:local("Helvetica Neue"),local("Arial"),local("Roboto"),local("Segoe UI");unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
-@font-face{font-family:"Macron Display";src:local("HelveticaNeue-Light"),local("Helvetica Neue Light"),local("Segoe UI Light"),local("Roboto Light"),local("Arial");unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B;size-adjust:90%}
+@font-face{font-family:"Macron Display";src:local("HelveticaNeue-Bold"),local("Helvetica Neue Bold"),local("Arial Bold"),local("Segoe UI Bold"),local("Roboto Bold"),local("Arial");unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
 :root{
   --paper:#ffffff;
   --rice:#f7f3ea;
@@ -16,7 +15,7 @@
   --ink:#1f3a34;
   --ink-soft:#54665f;
   --celadon:#cfdcd2;
-  --celadon-deep:#6f9686;
+  --celadon-deep:#4d7566;
   --vermilion:#b4412d;
   --vermilion-deep:#8f3020;
   --dashi:#e3a93f;
@@ -26,9 +25,12 @@
   --glass-edge:rgba(255,255,255,.9);
   --shade:rgba(31,58,52,.16);
   --shade-deep:rgba(31,58,52,.28);
-  --display:"Macron Display","sauna-new","Kiwi Maru","BIZ UDPGothic",serif;
-  --text:"Macron","Atkinson Next","BIZ UDPGothic",system-ui,sans-serif;
-  --jp:"BIZ UDPGothic","Atkinson Next",sans-serif;
+  --display:"Macron Display","rooney-sans","Kiwi Maru","BIZ UDPGothic",sans-serif;
+  --text:"Macron","rooney-sans","BIZ UDPGothic",system-ui,sans-serif;
+  --line:#e4dccb;
+  --ok:#dcebe1; --ok-ink:#2b5546;
+  --no:#f7ded5; --no-ink:#8f3020;
+  --jp:"BIZ UDPGothic","rooney-sans",sans-serif;
   --r-s:14px; --r-m:22px; --r-l:32px;
   --ease:cubic-bezier(.2,.8,.2,1);
   --spring:cubic-bezier(.3,1.5,.5,1);
@@ -38,7 +40,7 @@
 }
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow-x:clip;background:var(--paper)}
-body{font:400 17px/1.45 var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
+body{font:400 17px/1.5 var(--text);color:var(--ink);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overscroll-behavior:none;user-select:none;-webkit-user-select:none}
 button,a{font:inherit;color:inherit;touch-action:manipulation}
 button{border:0;background:none;cursor:pointer;padding:0}
 a{text-decoration:none}
@@ -73,10 +75,6 @@ img{display:block;max-width:100%;-webkit-user-drag:none}
 .round svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .round[aria-pressed=true]{background:var(--dashi-pale)}
 .round[aria-pressed=true] svg{fill:var(--dashi)}
-
-.glass{background:var(--glass);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--glass-edge);box-shadow:inset 1px 2px 0 rgba(255,255,255,.7),inset -1px -2px 0 rgba(31,58,52,.05),6px 14px 34px var(--shade)}
-@supports not (backdrop-filter:blur(1px)){.glass{background:rgba(255,255,255,.94)}}
-@media (prefers-reduced-transparency:reduce){.glass{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none}}
 
 /* ───── dish table ───── */
 .table{position:absolute;inset:0;display:grid;grid-template-rows:minmax(0,1fr) auto;touch-action:pan-y}
@@ -367,3 +365,143 @@ details.diet summary{min-height:44px;display:flex;align-items:center;font-weight
 .plate{filter:drop-shadow(4px 8px 7px rgba(31,58,52,.3))}
 @media (min-width:860px){.focus{left:50%;top:50%;width:min(34vw,50vh,460px)}}
 @media (prefers-reduced-motion:reduce){.focus-in img,.focus-in .region,.focus-in .region path,.focus-in .place,.focus-out{animation:none}.focus-out{display:none}}
+
+/* ───── quiet chrome: flat paper keys with a ledge, one Latin family, colour kept for the food and for what the learner does ───── */
+[lang=ja]{font-synthesis-weight:none}
+.btn{min-height:52px;border-radius:16px;font-weight:800;letter-spacing:.01em;transition:transform .12s var(--ease),box-shadow .12s var(--ease),background-color .2s var(--ease)}
+.btn.go{background:var(--vermilion);color:#fff;box-shadow:0 4px 0 var(--vermilion-deep)}
+.btn.soft,.key,.round,.opt,.tool,.ro-toggle{background:var(--paper);color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line)}
+.btn:active,.btn.pressed,.key:active,.round:active,.opt:active,.tool:active,.ro-toggle:active{transform:translateY(3px);box-shadow:0 0 0 transparent}
+@media (hover:hover){.btn.go:hover{background:#bd4833}.btn.soft:hover,.key:hover,.round:hover,.opt:not(.yes):not(.no):hover,.tool:hover{background:var(--rice)}}
+.key{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;font-weight:700;font-size:16px;transition:transform .12s var(--ease),box-shadow .12s var(--ease),background-color .2s var(--ease)}
+.key svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.key[aria-pressed=true],.round[aria-pressed=true]{background:var(--dashi-pale);border-color:var(--dashi);box-shadow:0 3px 0 var(--dashi)}
+.key[aria-pressed=true] svg{fill:var(--dashi)}
+.quiet{display:flex;justify-content:center;align-items:center;min-height:44px;font-weight:700;font-size:16px;color:var(--celadon-deep);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+
+/* tab bar */
+#tabs a{font-weight:700}
+#tabs a[aria-current]{background:var(--rice);font-weight:800}
+
+/* dish table: one action, and a tally of what is cooked */
+.dish-card{background:var(--paper);border:2px solid var(--line);box-shadow:0 12px 30px var(--shade)}
+.dish-card h1{font:800 clamp(30px,9vw,38px)/1.1 var(--display);letter-spacing:-.015em;text-wrap:balance}
+.dish-card .jp{display:flex;align-items:center;gap:10px;font:500 19px/1.3 "Kiwi Maru",var(--jp)}
+.dish-card p{font-size:17px;margin:10px 0 14px}
+.tag{font:700 13px/1 var(--text);color:var(--ok-ink);background:var(--ok);padding:5px 9px;border-radius:8px}
+.dish-actions{grid-template-columns:1fr;gap:4px}
+.dish-actions .btn{padding:0 24px;font-size:17px}
+.tally{display:grid;justify-items:end;gap:7px}
+.table-head .tally span{font:700 14px/1 var(--text);color:var(--ink)}
+.pips{display:flex;gap:5px}
+.pips i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1.5px rgba(31,58,52,.3)}
+.pips i.done{background:var(--vermilion);box-shadow:none}
+.pips i.cur{outline:2px solid var(--ink);outline-offset:2px}
+.focus .place{border:2px solid var(--line);box-shadow:0 6px 14px rgba(31,58,52,.18);font:700 1rem/1.2 var(--text)}
+.focus .place span{font:500 1.375rem/1.1 "Kiwi Maru",var(--jp)}
+
+/* the hanko: a small seal on the plaque of a cooked dish, a large one pressed on the finished plate */
+.hanko{display:inline-grid;place-items:center;align-self:center;width:1.55em;height:1.55em;margin-left:.15em;border-radius:22%;background:var(--vermilion);color:#fff;font:500 .95rem/1 "Kiwi Maru",var(--jp);transform:rotate(-7deg)}
+.hanko.big{position:absolute;z-index:4;right:8%;top:8%;width:88px;height:88px;margin:0;border:4px solid var(--vermilion);border-radius:18%;background:rgba(255,255,255,.35);color:var(--vermilion);font-size:52px;transform:rotate(-9deg);animation:stamp .5s .9s cubic-bezier(.2,1.4,.3,1) both}
+@keyframes stamp{from{opacity:0;transform:rotate(-9deg) scale(2.2)}}
+
+/* lesson bar */
+.steps i{height:12px;border-radius:6px}
+.steps i::after{border-radius:6px}
+.bar .now{font-weight:800}
+.bar .now span{font-family:"Kiwi Maru",var(--jp)}
+.ro-toggle{min-height:44px;padding:0 14px;border-radius:14px;font-size:15px;font-weight:700;color:var(--ink-soft);justify-content:center;transition:transform .12s var(--ease),box-shadow .12s var(--ease)}
+.ro-toggle.small{min-width:54px;padding:0 8px;font-weight:800;letter-spacing:.03em}
+.ro-toggle[aria-pressed=true]{background:var(--celadon);border-color:var(--celadon-deep);box-shadow:0 3px 0 var(--celadon-deep);color:var(--ink)}
+.bubble{background:var(--paper);border:2px solid var(--line);box-shadow:0 6px 16px var(--shade)}
+.bubble b{font:700 18px/1.3 var(--jp)}
+
+/* ingredients: the word to learn is the largest thing in the panel */
+.count,.q-count{font:700 14px/1 var(--text);color:var(--ink-soft);text-align:center;font-variant-numeric:tabular-nums;margin-bottom:6px}
+.word .ja{font:700 clamp(44px,14vw,60px)/1.15 var(--jp)}
+.word .ro{font-size:21px;font-weight:500}
+.word .read{display:grid;place-items:center;min-height:48px;font-size:18px;font-weight:500;color:var(--ink)}
+.word .veil{min-height:44px;padding:0 16px;border:2px dashed var(--line);border-radius:12px;color:var(--ink-soft);font-weight:700;text-decoration:none}
+.word-tools{gap:10px;margin-top:8px}
+
+/* method: one instruction at a time, the finished ones fold to a ticked line */
+.lines{gap:6px}
+.lines li{display:none;opacity:1}
+.lines li.done{display:grid;grid-template-columns:24px 1fr;align-items:center;padding:0 4px;color:var(--ink-soft)}
+.lines li.done .n{width:24px;height:24px;font-size:0;background:var(--celadon-deep) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center/14px no-repeat}
+.lines li.done .ja{font:700 16px/1.5 var(--jp)}
+.lines li.done .ro,.lines li.done .en{display:none}
+.lines li.done .verb{padding:0;margin:0;min-height:0;background:none;box-shadow:none;pointer-events:none}
+.lines li.now{display:block;padding:14px 16px;border:2px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:none}
+.lines li.now .n{display:none}
+.lines li.now .ja{font:700 clamp(21px,6vw,26px)/1.5 var(--jp)}
+.lines .ro{font-size:16px;margin-top:4px}
+.lines .en{font-size:16px;font-weight:500;color:var(--ink);margin-top:2px}
+@media (max-height:700px){.lines li.now .en{display:block}}
+.tool{width:118px;border-radius:16px}
+.tool .ja{font:700 19px/1.2 var(--jp)}
+.tool .count{font:700 15px/30px var(--jp)}
+
+/* review: the answer is judged in a band at the foot, and the learner chooses when to go on */
+.q-line{font:700 clamp(26px,8vw,32px)/1.4 var(--jp)}
+.gap{border-bottom:3px solid var(--ink);border-radius:0;box-shadow:none}
+.gap.filled{background:var(--dashi-pale);border-color:var(--dashi);box-shadow:none}
+.opt{min-height:64px;border-radius:16px;font:700 22px/1.2 var(--jp);transition:transform .12s var(--ease),box-shadow .12s var(--ease),background-color .2s var(--ease),opacity .2s}
+.opt small{font:500 15px/1.3 var(--text)}
+.opt.yes{background:var(--ok);border-color:var(--celadon-deep);box-shadow:0 3px 0 var(--celadon-deep)}
+.opt.no{background:var(--no);border-color:#e6b9ab;box-shadow:none;opacity:.6;text-decoration:none}
+.opt[disabled]:not(.yes){opacity:.5}
+.verdict{display:flex;align-items:center;gap:14px;margin:14px -18px calc(-16px - var(--safe-b));padding:14px 18px calc(14px + var(--safe-b));animation:rise .28s var(--ease)}
+.verdict div{flex:1;display:grid;gap:2px;min-width:0}
+.verdict b{font:800 18px/1.2 var(--text)}
+.verdict span{font:500 16px/1.35 var(--text)}
+.verdict.ok{background:var(--ok);color:var(--ok-ink)}
+.verdict.no{background:var(--no);color:var(--no-ink)}
+.verdict .btn{flex:none;min-height:48px}
+
+/* taste, words, sheet */
+.panel h2{font:500 26px/1.2 "Kiwi Maru",var(--jp)}
+.chip{min-height:44px;border:2px solid var(--line);border-radius:12px;box-shadow:none;font:700 17px var(--jp)}
+.chip small{font:500 14px var(--text)}
+.chip.kept{border-color:var(--dashi)}
+.book h1{font:800 32px/1.1 var(--display);letter-spacing:-.015em}
+.rows li{background:var(--paper);border:2px solid var(--line);border-radius:16px}
+.rows .ja{font:700 22px/1.2 var(--jp)}
+#sheet .in{background:var(--paper);box-shadow:0 -8px 30px var(--shade)}
+#sheet .ja{font:700 48px/1.1 var(--jp)}
+.ro{font-size:16px}
+@media (min-width:860px){
+  .verdict{margin:16px 0 0;padding:14px 16px;border-radius:16px}
+  .hanko.big{width:120px;height:120px;font-size:72px}
+}
+
+/* ───── controls: filled, tinted or plain. No ledges and no outlines on keys. Depth is a thin soft shadow, and a press is a small scale ───── */
+.btn,.key,.round,.opt,.tool,.ro-toggle{border:0;box-shadow:none;transition:transform .12s var(--ease),background-color .16s var(--ease),box-shadow .16s var(--ease),opacity .16s var(--ease)}
+.btn{min-height:52px;border-radius:14px;font-weight:700;font-size:17px;letter-spacing:0}
+.btn.go{background:var(--vermilion);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(31,58,52,.28)}
+.btn.soft,.key,.tool,.ro-toggle,.word .veil{background:var(--rice-deep);color:var(--ink)}
+.round{background:var(--paper);box-shadow:0 1px 2px rgba(31,58,52,.18),0 3px 10px rgba(31,58,52,.12)}
+.btn:active,.btn.pressed,.key:active,.round:active,.opt:active,.tool:active,.ro-toggle:active,.word .veil:active{transform:scale(.97)}
+.btn.go:active,.btn.go.pressed{background:var(--vermilion-deep);box-shadow:none}
+.btn[disabled]{opacity:.45}
+@media (hover:hover){
+  .btn.go:hover{background:#a63a27}
+  .btn.soft:hover,.key:hover,.tool:hover,.ro-toggle:hover,.word .veil:hover{background:#e2d9c5}
+  .round:hover{background:var(--rice)}
+  .opt:not(.yes):not(.no):not([disabled]):hover{background:var(--rice)}
+  .quiet:hover{background:var(--rice)}
+}
+.key{min-height:44px;padding:0 16px;border-radius:12px;font-size:15px}
+.key[aria-pressed=true],.round[aria-pressed=true]{background:var(--dashi-pale);box-shadow:inset 0 0 0 1.5px var(--dashi)}
+.ro-toggle{border-radius:12px}
+.ro-toggle[aria-pressed=true]{background:var(--celadon);box-shadow:inset 0 0 0 1.5px var(--celadon-deep)}
+.word .veil{border:0;border-radius:12px;font-size:15px;transition:transform .12s var(--ease),background-color .16s var(--ease)}
+.tool{border-radius:14px}
+/* answers are choices, not commands: white, with a hairline that turns into the verdict */
+.opt{background:var(--paper);border-radius:14px;box-shadow:inset 0 0 0 1.5px var(--line)}
+.opt.yes{background:var(--ok);box-shadow:inset 0 0 0 2px var(--celadon-deep)}
+.opt.no{background:var(--no);box-shadow:inset 0 0 0 1.5px #e6b9ab}
+/* a link out of the main path: plain text and a chevron */
+.quiet{gap:7px;width:max-content;margin-inline:auto;padding:0 14px;border-radius:12px;font-size:15px;text-decoration:none;transition:background-color .16s var(--ease)}
+.quiet::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
+::selection{background:var(--dashi-pale);color:var(--ink)}

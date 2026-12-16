@@ -1,23 +1,22 @@
-/* Hallmark · custom direction · Ajimi case study · clay on paper and patterned cloth, celadon band, kerchief vermilion · Kiwi Maru + Atkinson Hyperlegible Next · signature: sections stack like cards on a counter, and each one moves with the scroll to make its own point */
+/* Hallmark · custom direction · Ajimi case study · clay on paper and patterned cloth, celadon band, kerchief vermilion · Rooney Sans (Adobe Fonts) + Kiwi Maru + BIZ UDPGothic · signature: sections stack like cards on a counter, and each one moves with the scroll to make its own point */
 /* critique: pictures carry it; words stay under eighty a screen; no proof is claimed that does not exist */
 /* waive 7b: the brief fixes the page as white, and the clay models were shot on white */
 /* waive 56: the second sticky is a pinned stage inside a card, not a second bar; the card's own top is set negative in script */
 /* waive 58: a case study has to show research, flows, character and system; each screen still holds under eighty words */
 @font-face{font-family:"Kiwi Maru";src:url(../../fonts/kiwi-regular.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Kiwi Maru";src:url(../../fonts/kiwi-medium.woff2) format("woff2");font-weight:500;font-display:swap}
-@font-face{font-family:"Atkinson Next";src:url(../../fonts/atkinson-next.woff2) format("woff2");font-weight:200 800;font-display:swap}
 @font-face{font-family:"BIZ UDPGothic";src:url(../../fonts/gothic.woff2) format("woff2");font-weight:400;font-display:swap}
-/* Atkinson, Sauna and Kiwi Maru have no ō, so macron vowels would fall through to the wide Japanese face. This sends every macron vowel to one Latin system face at the same size. */
+/* Rooney Sans and Kiwi Maru have no ō, so macron vowels would fall through to the wide Japanese face. This sends every macron vowel to one Latin system face at the same size. */
 @font-face{font-family:"Macron";src:local("Helvetica Neue"),local("Arial"),local("Roboto"),local("Segoe UI");unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
-@font-face{font-family:"Macron Display";src:local("HelveticaNeue-Light"),local("Helvetica Neue Light"),local("Segoe UI Light"),local("Roboto Light"),local("Arial");unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B;size-adjust:90%}
+@font-face{font-family:"Macron Display";src:local("HelveticaNeue-Bold"),local("Helvetica Neue Bold"),local("Arial Bold"),local("Segoe UI Bold"),local("Roboto Bold"),local("Arial");unicode-range:U+0100-0101,U+0112-0113,U+012A-012B,U+014C-014D,U+016A-016B}
 :root{
   --paper:#ffffff; --rice:#f7f3ea; --rice-deep:#ece5d6; --ink:#1f3a34; --ink-soft:#54665f;
   --celadon:#cfdcd2; --celadon-deep:#4f7868; --vermilion:#b4412d; --dashi:#e3a93f; --dashi-pale:#f8e7bd;
   --shade:rgba(31,58,52,.16); --shade-deep:rgba(31,58,52,.28); --shade-in:rgba(31,58,52,.12);
   --lit:rgba(255,255,255,.28); --lit-strong:rgba(255,255,255,.5); --clay-dark:rgba(80,20,10,.3); --clay-soft:rgba(120,100,60,.14); --press:rgba(0,0,0,.2);
   --cloth-dashi:#f6d99c; --cloth-rose:#efc2b2; --cloth-celadon:#a9cdb9; --cloth-base:#f4e7cd; --wheel:#b9cfc0; --wheel-lit:#d7e6dc; --lit-wheel:rgba(255,255,255,.55); --glass:rgba(255,255,255,.72); --drop:rgba(31,58,52,.3);
-  --display:"Macron Display","sauna-new","Kiwi Maru","BIZ UDPGothic",serif;
-  --text:"Macron","Atkinson Next","BIZ UDPGothic",system-ui,sans-serif;
+  --display:"Macron Display","rooney-sans","Kiwi Maru","BIZ UDPGothic",sans-serif;
+  --text:"Macron","rooney-sans","BIZ UDPGothic",system-ui,sans-serif;
   --jp:"BIZ UDPGothic",sans-serif;
   --wrap:1180px; --gut:clamp(20px,5vw,56px); --gap:clamp(20px,3vw,40px);
   --r:26px; --ease:cubic-bezier(.2,.8,.2,1);
@@ -31,19 +30,20 @@ a{color:inherit}
 ul,ol{list-style:none;padding:0}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:8px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;background:var(--paper);padding:12px 16px;z-index:99}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;text-wrap:balance;overflow-wrap:break-word;min-width:0;letter-spacing:-.01em}
+h1,h2,h3{font-family:var(--display);font-weight:800;font-synthesis-weight:none;line-height:1.12;text-wrap:balance;overflow-wrap:break-word;min-width:0;letter-spacing:-.01em}
 h1{font-size:clamp(40px,5.4vw,72px)}
 h2{font-size:clamp(30px,3.8vw,52px);max-width:18ch;margin-bottom:clamp(16px,2.2vw,28px)}
 h3{font-size:24px;margin-bottom:8px}
 [lang=ja]{font-family:var(--display)}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding:clamp(56px,7vw,96px) var(--gut) clamp(48px,6vw,80px)}
 
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:20px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .16s var(--ease),box-shadow .16s var(--ease)}
-.btn.go{background:var(--vermilion);color:var(--paper);box-shadow:inset 2px 3px 2px var(--lit),inset -3px -5px 6px var(--clay-dark),4px 7px 14px var(--shade-deep)}
-.btn.soft{background:var(--rice);box-shadow:inset 2px 3px 2px var(--paper),inset -3px -5px 6px var(--clay-soft),3px 6px 12px var(--shade)}
-.btn:hover{transform:translate(-1px,-2px)}
-.btn:active{transform:translate(1px,3px);box-shadow:inset 2px 3px 6px var(--press)}
-.link{display:inline-flex;align-items:center;min-height:52px;font-weight:700;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;border-radius:14px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .12s var(--ease),background-color .16s var(--ease)}
+.btn.go{background:var(--vermilion);color:var(--paper);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 1px 2px rgba(31,58,52,.28)}
+.btn.soft{background:var(--rice-deep)}
+@media (hover:hover){.btn.go:hover{background:#a63a27}.btn.soft:hover{background:#e2d9c5}.link:hover{background:var(--rice)}}
+.btn:active{transform:scale(.97)}
+.link{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;text-decoration:none;transition:background-color .16s var(--ease)}
+.link::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:2px 2px 0 0;transform:rotate(45deg)}
 
 /* ───── cards: each section is a card that the next one slides over ───── */
 .card{position:sticky;top:0;min-height:72svh;background:var(--bg,var(--paper));border-radius:36px 36px 0 0;box-shadow:0 -16px 44px var(--shade);overflow:clip;transform-origin:50% calc(100% - 50svh);transform:scale(calc(1 - var(--out,0) * .05))}
@@ -316,3 +316,40 @@ h3{font-size:24px;margin-bottom:8px}
 }
 @media (max-width:520px){.brief .figures{grid-template-columns:minmax(0,1fr)}}
 .still .hero,.still .pinned{min-height:0}
+
+/* ───── six problems: the card pins, one phone stays put, and each scroll step wipes it from the second version to the third ───── */
+.decide{--bg:var(--paper);--len:540svh}
+.fixgrid{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr auto;grid-template-areas:"stage head" "stage steps" "stage pips";column-gap:clamp(32px,7vw,112px);align-items:start}
+.fix-head{grid-area:head}
+.fix-head .lede{max-width:44ch;margin-top:12px;color:var(--ink-soft)}
+.fix-stage{grid-area:stage;position:relative;height:min(76svh,680px);aspect-ratio:390/844}
+.fix-stage .wipe{position:absolute;inset:0;--v:var(--w,1);opacity:0;transition:opacity .35s ease-out}
+.fix-stage .wipe.on{opacity:1}
+.fix-steps{grid-area:steps;display:grid;align-self:center;margin:0;padding:0;list-style:none}
+.fix-steps li{grid-area:1/1;opacity:0;transform:translateY(14px);transition:opacity .35s ease-out,transform .35s ease-out}
+.fix-steps li.on{opacity:1;transform:none}
+.fix-steps h3{font-size:clamp(24px,2.8vw,40px)}
+.fix-steps p{margin-top:12px;max-width:40ch;font-size:clamp(17px,1.4vw,20px);color:var(--ink-soft)}
+.fix-pips{grid-area:pips;display:flex;gap:8px}
+.fix-pips i{width:28px;height:6px;border-radius:3px;background:var(--rice-deep);transition:background-color .2s ease-out}
+.fix-pips i.on{background:var(--vermilion)}
+@media (max-width:760px){
+  .decide{--len:460svh}
+  .fixgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;grid-template-areas:"head" "stage" "steps" "pips";row-gap:14px}
+  .fix-head .lede{display:none}
+  .fix-stage{height:44svh;justify-self:center}
+  .fix-steps{align-self:start;min-height:11.5em}
+  .fix-steps p{margin-top:6px}
+}
+/* reduced motion, or no script: every pair shown finished, every decision listed */
+.still .fixgrid,html:not(.js) .fixgrid{display:block}
+.still .fix-stage,html:not(.js) .fix-stage{height:auto;aspect-ratio:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:720px;margin-block:24px}
+.still .fix-stage .wipe,html:not(.js) .fix-stage .wipe{position:relative;inset:auto;opacity:1;--v:1}
+.still .fix-steps,html:not(.js) .fix-steps{gap:24px;min-height:0}
+.still .fix-steps li,html:not(.js) .fix-steps li{grid-area:auto;opacity:1;transform:none}
+.still .fix-pips,html:not(.js) .fix-pips{display:none}
+
+/* hero: the app itself, one lesson on a loop, standing on the cloth wheel */
+.hero-phone{position:absolute;left:50%;top:50%;height:98%;width:auto;aspect-ratio:390/844;transform:translate(-50%,-50%) rotate(calc(var(--q,1) * 3deg - 3deg));border:6px solid var(--ink);border-radius:34px;background:var(--paper);object-fit:cover;box-shadow:0 2px 4px rgba(31,58,52,.2),0 24px 48px rgba(31,58,52,.24)}
+.tag{box-shadow:0 1px 2px rgba(31,58,52,.18),0 8px 20px rgba(31,58,52,.14)}
+.still .hero-phone{position:relative;left:auto;top:auto;transform:none;display:block;margin-inline:auto;height:min(80svh,700px)}
