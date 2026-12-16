@@ -8,6 +8,7 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const kitchens = document.querySelector('.kitchens'), labels = [...document.querySelectorAll('.kitchen-labels li')];
   const mochi = document.querySelector('.mochi'), jobs = [...document.querySelectorAll('.jobs li')];
+  const decide = document.querySelector('.decide'), fixes = ['.fix-stage .wipe', '.fix-steps li', '.fix-pips i'].map(s => [...document.querySelectorAll(s)]);
   let tops = [], heights = [], vh = innerHeight, queued = false, live = false;
   root.classList.add('js');
 
@@ -32,6 +33,8 @@
       c.style.setProperty('--out', clamp((y - (tops[i] + heights[i] - vh)) / vh).toFixed(4));
       if (c === kitchens) pick(labels, Math.round(p * (labels.length - 1)));
       if (c === mochi) pick(jobs, p < .34 ? 0 : p < .67 ? 1 : 2);
+      /* six steps: each holds the old screen for a moment, wipes to the new one, then rests */
+      if (c === decide) { const n = fixes[0].length, s = Math.min(n - 1, Math.floor(p * n)); fixes.forEach(f => pick(f, s)); c.style.setProperty('--w', clamp((p * n - s - .18) / .45).toFixed(4)); }
     });
     for (const el of scrubs) {
       const r = el.getBoundingClientRect();
